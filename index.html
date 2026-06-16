@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIBE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <div id="loading-logo">
+      <span class="logo-vi">VI</span><span class="logo-be">BE</span>
+    </div>
+    <div id="loading-track">
+      <div id="loading-fill"></div>
+    </div>
+    <p id="loading-text">Loading...</p>
+  </div>
+
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="auth-page hidden">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="logo-vi">VI</span><span class="logo-be">BE</span>
+      </div>
+      <h2 class="auth-heading">Hello Again!</h2>
+      <p class="auth-sub">Sign in to your account</p>
+
+      <div id="login-error" class="form-error hidden">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="login-error-msg"></span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="login-email">Email</label>
+        <div class="field-row">
+          <i class="fa-regular fa-envelope field-icon"></i>
+          <input type="email" id="login-email" class="field-input" placeholder="your@email.com">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="login-pass">Password</label>
+        <div class="field-row">
+          <i class="fa-solid fa-lock field-icon"></i>
+          <input type="password" id="login-pass" class="field-input" placeholder="Enter password">
+          <button class="eye-toggle" id="login-eye">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <button class="green-btn full-btn" id="login-btn">Sign In</button>
+
+      <p class="auth-footer">
+        No account? <span class="auth-link" id="to-register">Create one</span>
+      </p>
+    </div>
+  </div>
+
+
+  <!-- REGISTER PAGE -->
+  <div id="register-page" class="auth-page hidden">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="logo-vi">VI</span><span class="logo-be">BE</span>
+      </div>
+      <h2 class="auth-heading">Create Account</h2>
+      <p class="auth-sub">Let's connect with each other</p>
+
+      <div id="register-error" class="form-error hidden">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="register-error-msg"></span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="reg-name">Full Name</label>
+        <div class="field-row">
+          <i class="fa-solid fa-user field-icon"></i>
+          <input type="text" id="reg-name" class="field-input" placeholder="Your full name">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="reg-username">Username</label>
+        <div class="field-row">
+          <i class="fa-solid fa-at field-icon"></i>
+          <input type="text" id="reg-username" class="field-input" placeholder="yourname">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="reg-email">Email</label>
+        <div class="field-row">
+          <i class="fa-regular fa-envelope field-icon"></i>
+          <input type="email" id="reg-email" class="field-input" placeholder="your@email.com">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="reg-pass">Password</label>
+        <div class="field-row">
+          <i class="fa-solid fa-lock field-icon"></i>
+          <input type="password" id="reg-pass" class="field-input" placeholder="At least 6 characters">
+          <button class="eye-toggle" id="register-eye">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <button class="green-btn full-btn" id="register-btn">Sign Up</button>
+
+      <p class="auth-footer">
+        Have an account? <span class="auth-link" id="to-login">Sign in</span>
+      </p>
+    </div>
+  </div>
+
+
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
+
+    <!-- TOP BAR -->
+    <header id="topbar">
+      <button id="menu-btn" class="icon-btn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="topbar-logo">
+        <span class="logo-vi">VI</span><span class="logo-be">BE</span>
+      </div>
+      <div id="topbar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="topbar-search-input" placeholder="Search...">
+      </div>
+      <div id="topbar-right">
+        <button class="icon-btn" id="theme-btn">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="icon-btn" id="topbar-notif-btn" style="position:relative;">
+          <i class="fa-solid fa-bell"></i>
+          <span class="red-dot hidden" id="notif-dot"></span>
+        </button>
+        <div id="topbar-avatar" class="avatar-circle"></div>
+      </div>
+    </header>
+
+    <!-- BODY: sidebar + pages + right panel -->
+    <div id="app-body">
+
+      <!-- Dim overlay for sidebar on mobile -->
+      <div id="sidebar-dim" class="hidden"></div>
+
+      <!-- LEFT SIDEBAR -->
+      <aside id="sidebar">
+
+        <nav id="sidebar-nav">
+          <button class="nav-btn active" data-page="home-page">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </button>
+          <button class="nav-btn" data-page="explore-page">
+            <i class="fa-solid fa-compass"></i>
+            <span>Explore</span>
+          </button>
+          <button class="nav-btn" data-page="notifications-page">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+            <span class="nav-count hidden" id="notif-count">0</span>
+          </button>
+          <button class="nav-btn" data-page="messages-page">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Messages</span>
+          </button>
+          <button class="nav-btn" data-page="saved-page">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Saved</span>
+          </button>
+          <button class="nav-btn" data-page="profile-page">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+          </button>
+        </nav>
+
+        <div id="sidebar-bottom">
+          <div id="sidebar-user">
+            <div id="sidebar-user-avatar" class="avatar-circle sm-avatar"></div>
+            <div id="sidebar-user-text">
+              <p id="sidebar-name"></p>
+              <span id="sidebar-handle"></span>
+            </div>
+          </div>
+          <button id="logout-btn" class="icon-btn logout-icon">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- PAGES -->
+      <main id="main-area">
+
+
+        <!-- HOME PAGE -->
+        <section id="home-page" class="page">
+          <div class="page-bar">
+            <h2 class="page-title">Home</h2>
+            <div class="tab-group">
+              <button class="tab active" id="tab-foryou">For You</button>
+              <button class="tab" id="tab-following">Following</button>
+            </div>
+          </div>
+
+          <!-- Composer -->
+          <div id="composer">
+            <div id="composer-top">
+              <div id="composer-avatar" class="avatar-circle"></div>
+              <textarea id="post-input" placeholder="What's on your mind?" maxlength="280"></textarea>
+            </div>
+            <div id="image-row"></div>
+            <div id="emoji-box" class="hidden"></div>
+            <div id="composer-bar">
+              <div id="composer-tools">
+                <label id="photo-label">
+                  <i class="fa-regular fa-image"></i>
+                  <input type="file" id="photo-input" accept="image/*" multiple>
+                </label>
+                <button id="emoji-btn">
+                  <i class="fa-regular fa-face-smile"></i>
+                </button>
+              </div>
+              <div id="post-controls">
+                <span id="char-count">280</span>
+                <button id="post-btn" class="green-btn post-btn" disabled>Post</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feed -->
+          <div id="feed"></div>
+          <button id="load-more" class="hidden load-more-btn">Load more</button>
+        </section>
+
+
+        <!-- EXPLORE PAGE -->
+        <section id="explore-page" class="page hidden">
+          <div class="page-bar">
+            <h2 class="page-title">Explore</h2>
+          </div>
+          <div id="explore-search-row">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="explore-input" placeholder="Search people, posts, hashtags...">
+          </div>
+          <div id="explore-default-view">
+            <p class="section-label">Trending</p>
+            <div id="trending-list"></div>
+            <p class="section-label" style="margin-top: 8px;">People you may know</p>
+            <div id="suggested-list"></div>
+          </div>
+          <div id="explore-results-view" class="hidden">
+            <p id="results-count" class="results-label"></p>
+            <div id="results-list"></div>
+          </div>
+        </section>
+
+
+        <!-- NOTIFICATIONS PAGE -->
+        <section id="notifications-page" class="page hidden">
+          <div class="page-bar">
+            <h2 class="page-title">Notifications</h2>
+            <button id="read-all-btn" class="outline-btn">
+              <i class="fa-solid fa-check-double"></i> All read
+            </button>
+          </div>
+          <div id="notif-list"></div>
+        </section>
+
+
+        <!-- MESSAGES PAGE -->
+        <section id="messages-page" class="page hidden">
+          <div id="messages-layout">
+
+            <!-- Inbox -->
+            <div id="inbox">
+              <div id="inbox-bar">
+                <h2 class="page-title">Messages</h2>
+                <button id="new-msg-btn" class="green-btn sm-btn">
+                  <i class="fa-solid fa-pen"></i> New
+                </button>
+              </div>
+              <div id="inbox-search-row">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="inbox-search" placeholder="Search conversations...">
+              </div>
+              <div id="inbox-list"></div>
+            </div>
+
+            <!-- Chat window -->
+            <div id="chat-area">
+              <div id="no-chat">
+                <i class="fa-regular fa-comments"></i>
+                <h3>Your Messages</h3>
+                <p>Select a conversation or start a new one</p>
+                <button id="no-chat-btn" class="green-btn">
+                  <i class="fa-solid fa-pen"></i> New Message
+                </button>
+              </div>
+              <div id="open-chat" class="hidden">
+                <div id="chat-topbar">
+                  <button id="back-btn" class="icon-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <div id="chat-user-avatar" class="avatar-circle"></div>
+                  <div id="chat-user-info">
+                    <span id="chat-user-name"></span>
+                    <span id="chat-user-handle"></span>
+                  </div>
+                </div>
+                <div id="chat-messages"></div>
+                <div id="chat-input-row">
+                  <textarea id="chat-input" placeholder="Type a message..." rows="1" maxlength="500"></textarea>
+                  <button id="send-btn" class="green-btn send-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- SAVED PAGE -->
+        <section id="saved-page" class="page hidden">
+          <div class="page-bar">
+            <h2 class="page-title">Saved Posts</h2>
+          </div>
+          <div id="saved-list"></div>
+        </section>
+
+
+        <!-- PROFILE PAGE -->
+        <section id="profile-page" class="page hidden">
+          <div id="profile-cover">
+            <div id="cover-bg"></div>
+            <input type="file" id="cover-input" accept="image/*">
+          </div>
+          <div id="profile-top">
+            <div id="avatar-wrap">
+              <div id="profile-avatar" class="avatar-circle profile-avatar"></div>
+              <input type="file" id="avatar-input" accept="image/*">
+            </div>
+            <div id="profile-actions"></div>
+          </div>
+          <div id="profile-info">
+            <h2 id="p-name"></h2>
+            <p id="p-handle"></p>
+            <p id="p-bio"></p>
+            <div id="p-meta"></div>
+            <div id="p-stats">
+              <div class="stat-item">
+                <strong id="p-posts">0</strong>
+                <span>Posts</span>
+              </div>
+              <div class="stat-item">
+                <strong id="p-followers">0</strong>
+                <span>Followers</span>
+              </div>
+              <div class="stat-item">
+                <strong id="p-following">0</strong>
+                <span>Following</span>
+              </div>
+            </div>
+          </div>
+          <div id="profile-tabs">
+            <button class="ptab active" data-tab="posts">Posts</button>
+            <button class="ptab" data-tab="media">Media</button>
+            <button class="ptab" data-tab="likes">Likes</button>
+          </div>
+          <div id="profile-content"></div>
+        </section>
+
+
+      </main>
+
+      <!-- RIGHT PANEL (desktop only) -->
+      <aside id="right-panel">
+        <div class="widget">
+          <h3 class="widget-title">Your Stats</h3>
+          <div id="widget-stats">
+            <div class="w-stat">
+              <strong id="w-posts">0</strong>
+              <span>Posts</span>
+            </div>
+            <div class="w-stat">
+              <strong id="w-followers">0</strong>
+              <span>Followers</span>
+            </div>
+            <div class="w-stat">
+              <strong id="w-following">0</strong>
+              <span>Following</span>
+            </div>
+          </div>
+        </div>
+        <div class="widget">
+          <h3 class="widget-title">Trending</h3>
+          <div id="widget-trending"></div>
+        </div>
+        <div class="widget">
+          <h3 class="widget-title">Who to Follow</h3>
+          <div id="widget-suggestions"></div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav id="bottom-nav">
+      <button class="bnav-btn active" data-page="home-page">
+        <i class="fa-solid fa-house"></i>
+      </button>
+      <button class="bnav-btn" data-page="explore-page">
+        <i class="fa-solid fa-compass"></i>
+      </button>
+      <button class="bnav-btn" data-page="notifications-page">
+        <i class="fa-solid fa-bell"></i>
+      </button>
+      <button class="bnav-btn" data-page="messages-page">
+        <i class="fa-solid fa-envelope"></i>
+      </button>
+      <button class="bnav-btn" data-page="profile-page">
+        <i class="fa-solid fa-user"></i>
+      </button>
+    </nav>
+
+  </div>
+  <!-- end app -->
+
+
+  <!-- MODAL -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <div id="modal-bar">
+        <button id="modal-close" class="icon-btn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 id="modal-title">Title</h3>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+
+  <!-- TOAST -->
+  <div id="toasts"></div>
+
+
+  <!-- FULLSCREEN IMAGE VIEWER -->
+  <div id="img-viewer" class="hidden">
+    <button id="close-viewer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img id="viewer-img" src="" alt="Full size image">
+  </div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
