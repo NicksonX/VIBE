@@ -1617,6 +1617,7 @@ const startApp = () => {
   document.getElementById("app").classList.remove("hidden");
 
   currentUser = freshUser();
+  feedMode = "foryou";
   refreshSidebar();
   refreshBadge();
   refreshStats();
