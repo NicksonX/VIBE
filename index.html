@@ -11,7 +11,6 @@
 <body>
 
 
-  <!-- LOADING SCREEN -->
   <div id="loading-screen">
     <div id="loading-logo">
       <span class="logo-vi">VI</span><span class="logo-be">BE</span>
@@ -23,7 +22,6 @@
   </div>
 
 
-  <!-- LOGIN PAGE -->
   <div id="login-page" class="auth-page hidden">
     <div class="auth-card">
       <div class="auth-logo">
@@ -65,7 +63,6 @@
   </div>
 
 
-  <!-- REGISTER PAGE -->
   <div id="register-page" class="auth-page hidden">
     <div class="auth-card">
       <div class="auth-logo">
@@ -123,10 +120,8 @@
   </div>
 
 
-  <!-- MAIN APP -->
   <div id="app" class="hidden">
 
-    <!-- TOP BAR -->
     <header id="topbar">
       <button id="menu-btn" class="icon-btn">
         <i class="fa-solid fa-bars"></i>
@@ -150,13 +145,10 @@
       </div>
     </header>
 
-    <!-- BODY: sidebar + pages + right panel -->
     <div id="app-body">
 
-      <!-- Dim overlay for sidebar on mobile -->
       <div id="sidebar-dim" class="hidden"></div>
 
-      <!-- LEFT SIDEBAR -->
       <aside id="sidebar">
 
         <nav id="sidebar-nav">
@@ -201,11 +193,9 @@
         </div>
       </aside>
 
-      <!-- PAGES -->
       <main id="main-area">
 
 
-        <!-- HOME PAGE -->
         <section id="home-page" class="page">
           <div class="page-bar">
             <h2 class="page-title">Home</h2>
@@ -215,7 +205,6 @@
             </div>
           </div>
 
-          <!-- Composer -->
           <div id="composer">
             <div id="composer-top">
               <div id="composer-avatar" class="avatar-circle"></div>
@@ -240,13 +229,11 @@
             </div>
           </div>
 
-          <!-- Feed -->
           <div id="feed"></div>
           <button id="load-more" class="hidden load-more-btn">Load more</button>
         </section>
 
 
-        <!-- EXPLORE PAGE -->
         <section id="explore-page" class="page hidden">
           <div class="page-bar">
             <h2 class="page-title">Explore</h2>
@@ -268,7 +255,6 @@
         </section>
 
 
-        <!-- NOTIFICATIONS PAGE -->
         <section id="notifications-page" class="page hidden">
           <div class="page-bar">
             <h2 class="page-title">Notifications</h2>
@@ -280,11 +266,9 @@
         </section>
 
 
-        <!-- MESSAGES PAGE -->
         <section id="messages-page" class="page hidden">
           <div id="messages-layout">
 
-            <!-- Inbox -->
             <div id="inbox">
               <div id="inbox-bar">
                 <h2 class="page-title">Messages</h2>
@@ -299,7 +283,6 @@
               <div id="inbox-list"></div>
             </div>
 
-            <!-- Chat window -->
             <div id="chat-area">
               <div id="no-chat">
                 <i class="fa-regular fa-comments"></i>
@@ -334,7 +317,6 @@
         </section>
 
 
-        <!-- SAVED PAGE -->
         <section id="saved-page" class="page hidden">
           <div class="page-bar">
             <h2 class="page-title">Saved Posts</h2>
@@ -343,7 +325,6 @@
         </section>
 
 
-        <!-- PROFILE PAGE -->
         <section id="profile-page" class="page hidden">
           <div id="profile-cover">
             <div id="cover-bg"></div>
@@ -387,7 +368,6 @@
 
       </main>
 
-      <!-- RIGHT PANEL (desktop only) -->
       <aside id="right-panel">
         <div class="widget">
           <h3 class="widget-title">Your Stats</h3>
@@ -418,7 +398,6 @@
 
     </div>
 
-    <!-- MOBILE BOTTOM NAV -->
     <nav id="bottom-nav">
       <button class="bnav-btn active" data-page="home-page">
         <i class="fa-solid fa-house"></i>
@@ -438,10 +417,8 @@
     </nav>
 
   </div>
-  <!-- end app -->
 
 
-  <!-- MODAL -->
   <div id="modal-overlay" class="hidden">
     <div id="modal">
       <div id="modal-bar">
@@ -455,11 +432,9 @@
   </div>
 
 
-  <!-- TOAST -->
   <div id="toasts"></div>
 
 
-  <!-- FULLSCREEN IMAGE VIEWER -->
   <div id="img-viewer" class="hidden">
     <button id="close-viewer">
       <i class="fa-solid fa-xmark"></i>

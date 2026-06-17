@@ -1,9 +1,4 @@
-// ─────────────────────────────────────────────
-//  VIBE — app.js  (clean rewrite)
-// ─────────────────────────────────────────────
-
-
-// ─── STORAGE KEYS ────────────────────────────
+//  STORAGE KEYS
 
 const KEY = {
   users:         "vibe_users",
@@ -20,7 +15,7 @@ const KEY = {
 };
 
 
-// ─── STORAGE HELPERS ─────────────────────────
+//  STORAGE HELPERS 
 
 const save = (key, data) => localStorage.setItem(key, JSON.stringify(data));
 const load = (key) => JSON.parse(localStorage.getItem(key) || "[]");
@@ -32,7 +27,7 @@ const clearSession = ()     => localStorage.removeItem(KEY.session);
 const uid = (prefix) => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 
 
-// ─── SESSION ─────────────────────────────────
+//  SESSION 
 
 let currentUser = null;
 
@@ -43,7 +38,7 @@ const freshUser = () => {
 };
 
 
-// ─── USERS ───────────────────────────────────
+//  USERS 
 
 const createUser = (name, username, email, password) => {
   const user = {
@@ -75,7 +70,7 @@ const findUserByUsername = (username) => load(KEY.users).find(u => u.username.to
 const allUsers           = ()         => load(KEY.users);
 
 
-// ─── POSTS ───────────────────────────────────
+//  POSTS 
 
 const createPost = (userId, content, images = []) => {
   const post = {
@@ -241,16 +236,21 @@ const isFollowing  = (fromId, toId) => load(KEY.followers).some(f => f.followerI
 const getFollowers = (userId) => load(KEY.followers).filter(f => f.followingId === userId).map(f => findUserById(f.followerId)).filter(Boolean);
 const getFollowing = (userId) => load(KEY.followers).filter(f => f.followerId === userId).map(f => findUserById(f.followingId)).filter(Boolean);
 
-// Suggest users who have posted, that the current user isn't following yet
+// suggest all other users the current user isn't following yet, prioritise those who posted
 const getSuggested = (userId, limit = 5) => {
   const followingIds = getFollowing(userId).map(u => u.id);
   followingIds.push(userId);
-  const postedUserIds = [...new Set(allPostsSorted().map(p => p.userId))];
-  return postedUserIds
-    .filter(id => !followingIds.includes(id))
-    .map(id => findUserById(id))
-    .filter(Boolean)
-    .slice(0, limit);
+
+  const postedIds = [...new Set(allPostsSorted().map(p => p.userId))];
+  const allOtherIds = allUsers().map(u => u.id).filter(id => !followingIds.includes(id));
+
+  // users who posted come first, then the rest
+  const ordered = [
+    ...postedIds.filter(id => !followingIds.includes(id)),
+    ...allOtherIds.filter(id => !postedIds.includes(id)),
+  ];
+
+  return ordered.map(id => findUserById(id)).filter(Boolean).slice(0, limit);
 };
 
 
@@ -400,6 +400,13 @@ const refreshStats = () => {
   document.getElementById("w-posts").textContent     = fmtNum(u.postsCount     || 0);
   document.getElementById("w-followers").textContent = fmtNum(u.followersCount || 0);
   document.getElementById("w-following").textContent = fmtNum(u.followingCount || 0);
+};
+
+// navigate to any user's profile — works for both own profile and others
+const openUserProfile = (userId) => {
+  profileId = userId;
+  goTo("profile-page");
+  loadProfile(userId);
 };
 
 
@@ -744,7 +751,15 @@ const buildCard = (post) => {
       <button class="act-btn save   ${bookmarked ? "saved"  : ""}" data-id="${post.id}"><i class="${bookmarked ? "fa-solid" : "fa-regular"} fa-bookmark"></i></button>
     </div>`;
 
-  card.querySelector(".post-avatar-slot").appendChild(makeAvatar(author, "md-avatar"));
+  const avatarEl = makeAvatar(author, "md-avatar");
+  card.querySelector(".post-avatar-slot").appendChild(avatarEl);
+
+  // clicking the avatar or the author name goes to that user's profile
+  const nameEl = card.querySelector(".post-name");
+  const goToAuthor = (e) => { e.stopPropagation(); openUserProfile(author.id); };
+  avatarEl.addEventListener("click", goToAuthor);
+  nameEl.addEventListener("click", goToAuthor);
+  nameEl.style.cursor = "pointer";
 
   // Click post body → open detail
   card.addEventListener("click", (e) => {
@@ -910,7 +925,7 @@ const openPostDetail = (postId) => {
       }).join("");
 
   openModal("Post", `
-    <div class="detail-author">
+    <div class="detail-author" style="cursor:pointer" data-uid="${author.id}">
       ${avatarHTML(author, "md-avatar")}
       <div>
         <div class="detail-name">${author.name}${verifiedIcon}</div>
@@ -937,6 +952,12 @@ const openPostDetail = (postId) => {
       <button class="reply-btn" id="reply-btn">Reply</button>
     </div>
     <div id="comments-area">${commentsHTML}</div>`);
+
+  // clicking the author row inside the modal goes to their profile
+  document.querySelector("#modal-body .detail-author").addEventListener("click", () => {
+    closeModal();
+    openUserProfile(author.id);
+  });
 
   document.querySelectorAll("#modal-body .pimg").forEach(el =>
     el.addEventListener("click", () => openViewer(el.dataset.src))
@@ -1087,6 +1108,12 @@ const buildPersonRow = (user) => {
     if (now) { createNotif("follow", currentUser.id, user.id, null, `${currentUser.name} followed you`); toast(`Following @${user.username}`, "ok"); }
     else { toast(`Unfollowed @${user.username}`, "msg"); }
     refreshStats();
+  });
+
+  // clicking the row (not the follow btn) goes to that user's profile
+  row.addEventListener("click", (e) => {
+    if (e.target.closest(".follow-btn")) return;
+    openUserProfile(user.id);
   });
 
   row.appendChild(makeAvatar(user, "md-avatar"));
@@ -1556,6 +1583,13 @@ const loadRightSuggestions = () => {
       else { toast(`Unfollowed @${user.username}`, "msg"); }
       refreshStats();
     });
+
+    // clicking the row (not the follow btn) goes to that user's profile
+    row.addEventListener("click", (e) => {
+      if (e.target.closest(".follow-btn")) return;
+      openUserProfile(user.id);
+    });
+
     row.appendChild(makeAvatar(user, "sm-avatar"));
     row.appendChild(info);
     row.appendChild(btn);
